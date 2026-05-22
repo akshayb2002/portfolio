@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akshay Batra | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* ---- NAVIGATION ---- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: var(--accent-color); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ---- HERO SECTION & TYPING EFFECT ---- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 10%;
+            background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.08), transparent 40%);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* Animated Typing Container */
+        .typing-container {
+            font-size: 2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            height: 2.5rem;
+        }
+
+        .typed-text {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--accent-color);
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+        }
+
+        /* ---- SKILLS GRID & MOVING HOVER ---- */
+        .section {
+            padding: 6rem 10%;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* Class activated via JS scroll trigger */
+        .section.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        /* Modern floating visual cue */
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.3);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-card i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* ---- TIMELINE / EXPERIENCE ---- */
+        .timeline {
+            position: relative;
+            border-left: 2px solid rgba(255,255,255,0.05);
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-2rem - 7px);
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Buttons & Socials */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        /* Animations */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .typing-container { font-size: 1.4rem; }
+            .nav-links { display: none; } /* Kept simple for preview */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">AKSHAY<span>.BATRA</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="about">
+        <h1>Akshay Batra</h1>
+        <div class="typing-container">
+            I specialize in <span class="typed-text"></span><span class="cursor">&nbsp;</span>
+        </div>
+        <a href="#experience" class="btn">View My Work</a>
+    </section>
+
+    <section class="section" id="skills">
+        <h2 class="section-title">Technical Toolstack</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fa-solid fa-code"></i>
+                <h3>Languages</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Python, SQL (MySQL)</p>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-chart-pie"></i>
+                <h3>Data Visualization</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Power BI, Excel, Matplotlib, Seaborn</p>
+            </div>
+            <div class="skill-card">
+                <i class="fa-solid fa-robot"></i>
+                <h3>AI & Automation</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Generative AI, Agentic Workflows, Process Automation</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="experience">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">Oct 2025 - Present</div>
+                <h3>AI Research & Business Automation Intern</h3>
+                <h4 style="color: var(--text-muted); font-weight: 400; margin-bottom: 0.5rem;">AI You Imagine</h4>
+                <p style="color: var(--text-muted);">Developing intelligent agentic workflows and deploying workflow builders to optimize core business pipelines.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">Mar 2025 - Sep 2025</div>
+                <h3>Data Analyst Intern</h3>
+                <h4 style="color: var(--text-muted); font-weight: 400; margin-bottom: 0.5rem;">Unified Mentor India</h4>
+                <p style="color: var(--text-muted);">Transformed structural datasets into decision-making indicators using custom interactive Power BI Dashboards.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        /* 1. Dynamic Auto-Typing Effect */
+        const typedTextSpan = document.querySelector(".typed-text");
+        const textArray = ["Data Analytics.", "Power BI Dashboards.", "Agentic AI Workflows.", "Data Cleaning."];
+        const typingSpeed = 100;
+        const erasingSpeed = 50;
+        const newTextDelay = 2000; 
+        let textArrayIndex = 0;
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < textArray[textArrayIndex].length) {
+                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingSpeed);
+            } else {
+                setTimeout(erase, newTextDelay);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, erasingSpeed);
+            } else {
+                textArrayIndex++;
+                if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                setTimeout(type, typingSpeed + 500);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() { 
+            if(textArray.length) setTimeout(type, newTextDelay + 250);
+        });
+
+        /* 2. Smooth Scroll Reveal (Intersection Observer API) */
+        const sections = document.querySelectorAll('.section');
+        const options = { threshold: 0.15 };
+
+        const observer = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                }
+            });
+        }, options);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
